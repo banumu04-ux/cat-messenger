@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatMessenger - Реальный чат с котиками</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Экран входа/регистрации -->
+        <div id="auth-screen" class="auth-screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>😺 CatChat</h1>
+                    <p>Общайся с друзьями-котиками</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="switchTab('login')">Вход</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Регистрация</button>
+                </div>
+                
+                <!-- Форма входа -->
+                <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="text" id="login-username" placeholder="Имя пользователя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Пароль" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Войти</button>
+                </form>
+                
+                <!-- Форма регистрации -->
+                <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <input type="text" id="register-username" placeholder="Имя пользователя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="register-email" placeholder="Email (необязательно)">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="register-password" placeholder="Пароль" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="register-confirm" placeholder="Подтвердите пароль" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Зарегистрироваться</button>
+                </form>
+                
+                <div id="auth-error" class="auth-error"></div>
+            </div>
+            
+            <div class="auth-cats">
+                <div class="cat-animation">🐱🐈🐱</div>
+            </div>
+        </div>
+        
+        <!-- Основное приложение (чаты) -->
+        <div id="main-app" class="main-app" style="display: none;">
+            <!-- Левый сайдбар -->
+            <div class="sidebar">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">😺</div>
+                    <div class="user-info">
+                        <span class="username" id="username">Загрузка...</span>
+                        <span class="status online">В сети</span>
+                    </div>
+                    <button class="logout-btn" onclick="handleLogout()" title="Выйти">🚪</button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="search-users" placeholder="🔍 Найти котика..." oninput="searchUsers(this.value)">
+                    <div id="search-results" class="search-results" style="display: none;"></div>
+                </div>
+                
+                <div class="chats-header">
+                    <h3>Чаты</h3>
+                </div>
+                
+                <div class="chats-list" id="chats-list">
+                    <!-- Чаты загружаются динамически -->
+                    <div class="loading">Загрузка чатов...</div>
+                </div>
+            </div>
+            
+            <!-- Основной чат -->
+            <div class="chat-area">
+                <div class="chat-header" id="chat-header" style="display: none;">
+                    <div class="chat-user-info">
+                        <div class="avatar" id="chat-avatar"></div>
+                        <div>
+                            <h3 id="chat-username"></h3>
+                            <span class="chat-status" id="chat-status"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-area" id="messages-area">
+                    <div class="no-chat-selected">
+                        <div class="cat-welcome">
+                            😺 Выберите чат, чтобы начать общение
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message-input-area" id="message-input-area" style="display: none;">
+                    <input type="text" id="message-input" placeholder="Напишите сообщение..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()" class="send-btn">Отправить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
